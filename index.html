@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>
+Panuncio Inmobiliaria en Rosario | Venta y Alquiler de propiedades
+</title>
+<meta name="description" content="Inmobiliaria en Rosario especializada en venta, alquiler y tasaciones. Atención personalizada y asesoramiento profesional.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{
+    height:100%;
+    overflow-x:hidden;
+}
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(
+        rgba(15, 23, 42, 0.85),
+        rgba(15, 23, 42, 0.85)
+    ),
+    url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c");
+    background-size: cover;
+    background-position: center;
+    background-attachment: scroll;
+    color: white;
+    position: relative;
+    min-height:100vh;   
+    display:flex;         
+    flex-direction:column;
+    overflow-x:hidden; 
+}
+body::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+        rgba(255,255,255,0.50),
+        rgba(255,255,255,0.30)
+    );
+    backdrop-filter: blur(3px);
+    z-index: -1;
+}
+header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 60px;
+    background: rgba(247,2,2, 0.75);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+h1, h2 {
+    color: #000000;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+.logo{
+    font-weight:600;
+    font-size:18px;
+    cursor:pointer;
+}
+#nav-menu{
+    position:static;
+    transform:none;
+    height:auto;
+}
+.dropdown{
+    display: none;
+    flex-direction: column;
+}
+nav{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center; /* centramos todo */
+}
+
+nav ul{list-style:none;display:flex;gap:40px;align-items:center}
+nav a{color:white;text-decoration:none;font-weight:500;transition:.3s}
+nav a:hover{transform:scale(1.1);color:#000000}
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 55px;
+    background: rgba(0,0,0,0.95);
+    border-radius: 14px;
+    min-width: 230px;
+    padding: 10px 0;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+}
+.dropdown.show {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+.dropdown a{display:block;padding:12px 20px;white-space:nowrap}
+.dropdown a:hover{background:rgba(255,255,255,0.1)}
+main{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+.section{padding: 250px 10%;display:none;animation:fade .4s ease;max-width:1000px;width:100%}
+.section.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== ZOOM ===== */
+.zoom-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.9);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    animation:fadeZoom .3s ease;
+}
+
+.zoom-overlay img{
+    max-width:90%;
+    max-height:90%;
+    border-radius:15px;
+    cursor:zoom-out;
+}
+
+@keyframes fadeZoom{
+    from{opacity:0}
+    to{opacity:1}
+}
+
+
+h1{font-size:50px;margin-bottom:25px}
+h2{margin-bottom:20px}
+.titulo-principal{
+    display:block;
+    font-size:40px;
+    font-weight:550;
+    letter-spacing:2px;
+}
+.subtitulo{
+    display:block;
+    font-size:32px;
+    font-weight:450;
+    letter-spacing:2px;
+    margin-top:3px;
+}
+.btn {
+    margin-top: 30px;
+    padding: 14px 35px;
+    border-radius: 40px;
+    border: none;
+    font-weight: 600;
+    background: linear-gradient(45deg, #f70202, #ffffff);
+    color: #ffffff;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 10px 25px rgba(000,000,00,0.4);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(000,000,00,0.6);
+}
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+    margin-top: 40px;
+}
+.card {
+    background: rgba(20,20,20,0.85);
+    border-radius: 20px;
+    padding: 25px;
+    transition: 0.3s;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+}
+.card:hover{transform:scale(1.05)}
+.card img{width:100%;height:160px;object-fit:cover}
+.card p{padding:15px;font-weight:500}
+.property-detail{
+    background:white;
+    color:#1e2a38;
+    border-radius:20px;
+    padding:25px;
+    text-align:left;
+}
+#propertyDetail{
+    align-self:flex-start;
+    width:100%;
+    max-width:1000px;
+    margin-top:40px;
+}
+
+footer{background:rgba(0,0,0,0.5);text-align:center;padding:15px;font-size:14px}
+.footer-contact{margin-top:5px;font-size:13px;opacity:.9}
+
+#tasaciones.section {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+#tasaciones.section.active {
+    display: flex;
+}
+
+#tasaciones h2 {
+    margin-bottom: 20px;
+    font-size: 36px;
+}
+
+.tasacion-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 500px;
+}
+
+.tasacion-form input,
+.tasacion-form textarea {
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    width: 100%;
+}
+
+.tasacion-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.tasacion-form .btn {
+    background: #f75252;
+    color: #000000;
+    border: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.tasacion-form .btn:hover {
+    transform: scale(1.05);
+}
+
+.menu-toggle{
+    display:none;
+    font-size:28px;
+    cursor:pointer;
+    color:white;
+}
+@media (min-width:769px){
+    .menu-toggle{
+        display:none !important;
+    }
+    #nav-menu{
+        position:static;
+        transform:none !important;
+        height:auto;
+        width:auto;
+        background:none;
+    }
+}
+/*CELULAR*/
+@media (max-width:768px){
+.section{
+    padding: 60px 20px 40px 20px;
+}
+    .whatsapp-float{
+        width:55px;
+        height:55px;
+        bottom:20px;
+        right:15px;
+    }
+
+    .instagram{
+        width:50px;
+        height:50px;
+        bottom:85px;
+        right:15px;
+    }
+    header{
+        padding:15px 20px;
+        flex-direction:row;
+        justify-content:space-between;
+        align-items:center;
+    }
+
+    .logo{
+        font-size:14px;
+        max-width:70%;
+    }
+
+    /* MOSTRAR BOTON HAMBURGUESA */
+    .menu-toggle{
+        display:block;
+    }
+
+#nav-menu{
+    position:fixed;
+    top:0;
+    right:0;
+    transform:translateX(100%);
+    width:260px;
+    height:100vh;
+    background:#111;
+    padding:80px 20px 20px 20px;
+    transition:0.4s ease;
+    z-index:1000;
+}
+
+#nav-menu.active{
+    transform:translateX(0);
+}
+    #nav-menu ul{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    #nav-menu ul li{
+        width:100%;
+    }
+
+    nav a{
+        display:block;
+        padding:10px 0;
+        font-size:16px;
+    }
+
+    .dropdown{
+        position:static;
+        background:#1a1a1a;
+        margin-top:10px;
+        border-radius:10px;
+        padding:10px;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    h1{font-size:28px;}
+    h2{font-size:22px;}
+}
+/* ===== BOTON WHATSAPP FLOTANTE ===== */
+
+.whatsapp-float{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    width:60px;
+    height:60px;
+    background:#25D366;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    z-index:9999;
+    transition:0.3s;
+}
+
+.whatsapp-float img{
+    width:35px;
+    height:35px;
+}
+
+.whatsapp-float:hover{
+    transform:scale(1.1);
+}
+.instagram{
+    position: fixed;
+    bottom: 90px; 
+    right: 20px;
+    width: 55px;
+    height: 55px;
+    background: linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+    transition: 0.3s;
+    z-index: 1000;
+}
+
+.instagram:hover{
+    transform: scale(1.1);
+}
+.ci{
+    display:block;
+    font-size:28px;
+    font-weight:400;
+    margin-top:5px;
+    opacity:0.85;
+}
+</style>
+</head>
+<body>
+<header>
+    <div class="logo" onclick="showSection('inicio')">
+        Inicio
+    </div>
+
+    <div class="menu-toggle" onclick="toggleMenu()">
+        ☰
+    </div>
+
+    <nav id="nav-menu">
+        <ul>
+
+            <!-- VENTA -->
+            <li class="dropdown-container">
+                <a href="#" onclick="toggleDropdown(event,'ventaDropdown')">Venta ▾</a>
+                <div class="dropdown" id="ventaDropdown">
+                    <a href="#" onclick="setTypeAndShow('Venta','casas')">Casas</a>
+                    <a href="#" onclick="setTypeAndShow('Venta','departamentos')">Departamentos</a>
+                    <a href="#" onclick="setTypeAndShow('Venta','terrenos')">Terrenos</a>
+                </div>
+            </li>
+
+            <!-- ALQUILER -->
+            <li class="dropdown-container">
+                <a href="#" onclick="toggleDropdown(event,'alquilerDropdown')">Alquiler ▾</a>
+                <div class="dropdown" id="alquilerDropdown">
+                    <a href="#" onclick="setTypeAndShow('Alquiler','departamentos')">Departamentos</a>
+                </div>
+            </li>
+
+            <li><a href="#" onclick="showSection('tasaciones')">Tasaciones</a></li>
+<li>
+  <a href="#" onclick="toggleDropdown(event, 'accesosDropdown')">
+    Accesos directos
+  </a>
+
+<div class="dropdown" id="accesosDropdown">
+    <a href="https://www.litoral-gas.com.ar/" target="_blank">
+        Litoral Gas
+    </a>
+
+    <a href="https://www.rosario.gob.ar/" target="_blank">
+        Municipalidad
+    </a>
+
+    <a href="https://www.aguassantafesinas.com.ar/" target="_blank">
+        Aguas Santafesinas
+    </a>
+
+    <a href="https://www.santafe.gob.ar/" target="_blank">
+        Provincia de Santa Fe
+    </a>
+    <a href="https://epe.santafe.gov.ar/institucional/" target="_blank">
+	EPE
+    </a>
+</div>
+</li>
+            <li><a href="https://cocir.org.ar" target="_blank">COCIR</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+<div id="inicio" class="section active">
+<h1>
+    <span class="titulo-principal">Luis Panuncio</span>
+    <span class="subtitulo">Negocios Inmobiliarios</span>
+    <span class="ci">C.I. 1423</span>
+</h1>
+<button class="btn" onclick="showSection('quienes')">¿Quiénes somos?</button>
+</div>
+
+<div id="quienes" class="section">
+<h2>Información sobre nosotros</h2>
+<p><strong>¿Quiénes somos?</strong><br>Somos una inmobiliaria que trabaja en este sector hace más de 20 años.</p><br>
+<p><strong>¿Qué hacemos?</strong><br>Ofrecemos alquileres, ventas, tasaciones y asesoramiento profesional.</p><br>
+<p><strong>¿Dónde trabajamos?</strong><br>Trabajamos en la ciudad de Rosario y alrededores.</p><br>
+<p><strong>¿Cómo trabajamos?</strong><br>Brindamos atención personalizada y acompañamiento profesional en cada operación.</p>
+</div>
+
+<div id="casas" class="section">
+<h2>Casas</h2>
+<div class="cards">
+
+<!-- CASA 1 -->
+<div class="card" data-tipo="Venta" onclick="showProperty('casa','Casa','Venta','$85.000 USD','Rosario-Santa Fe','Sarmiento 2300','5','2','82','Excelente estado','Agua corriente, Electricidad, Gas natural','Excelente CASA INTERNA UNICA (NO PH) ubicada en Sarmiento 2300 barrio Abasto. Compuesta de living comedor al ingresar con piso flotante, cocina comedor con piso ceramico, mueble de cocina y ventana al patio. Intimo distribuidor que conduce al baño y los dos dormitorios con piso flotante. Patio con piso ceramico, toldo de aluminio, lavadero cerrado y acceso a la terraza exclusiva. Se encuentra muy bien ubicado en un área de la ciudad. A 5 cuadras de Av. Pellegrini, cerca de la Ciudad Universitaria. En el barrio se ubica el Parque Urquiza, pulmon muy importante de la ciudad donde se encuentra el Complejo Astronómico Municipal y el reconocido Anfiteatro Humberto de Nito y el Centro Científico-Tecnológico. En la zona el Instituto Politécnico, Facultad de Ciencias Exacta e Ingeniería). Además, tienen su lugar clubes como Temperley, Sportsmen, El Tala y Atalaya. Encontramos diversas escuelas como Madre Cabrini, el Colegio Español y Colegio Verbo Encarnado.El inmueble cuenta con gas natural y agua caliente en toda la casa y la documentacion se encuentra lista para escriturar.',['https://www.argenprop.com/static-content/18355281/f0bf450d-192f-46fd-886b-dd62ae8cb6f4_u_large.jpg','https://www.argenprop.com/static-content/18355281/9a2b1db9-3b40-491c-a308-48ff9cbf15e9_u_large.jpg','https://www.argenprop.com/static-content/18355281/16eb3a5b-28b8-4971-ae0f-a80f47d831c7_u_large.jpg','https://www.argenprop.com/static-content/18355281/bc842795-aec7-426b-8ad0-1d458c962150_u_large.jpg','https://www.argenprop.com/static-content/18355281/a96c3270-4499-478d-a885-bc3ef6f4e912_u_large.jpg','https://www.argenprop.com/static-content/18355281/4e9a270d-fede-4c91-9725-54128d4465cd_u_large.jpg','https://www.argenprop.com/static-content/18355281/f38f79ce-e6b4-4ada-89a3-c44e17bde6bc_u_large.jpg','https://www.argenprop.com/static-content/18355281/630d45b3-fd48-443b-a357-e217f425d754_u_large.jpg','https://www.argenprop.com/static-content/18355281/89f00e1e-5329-4f7b-a8ac-ee032dba21aa_u_large.jpg','https://www.argenprop.com/static-content/18355281/85e331e4-1e82-4c2d-a893-2607254697fc_u_large.jpg','https://www.argenprop.com/static-content/18355281/6db6d1d7-371b-4ecf-9feb-2de41fa47111_u_large.jpg','https://www.argenprop.com/static-content/18355281/2b78c571-e4c3-42ee-ade6-002b2ac746b8_u_large.jpg','https://www.argenprop.com/static-content/18355281/aed6076a-c608-4a05-81e7-64f4b352f8ce_u_large.jpg','https://www.argenprop.com/static-content/18355281/ff83b924-17e7-4290-b4b9-c51b9c9638be_u_large.jpg','https://www.argenprop.com/static-content/18355281/fc555cfd-8548-49a8-ac7b-5de8abd42bc0_u_large.jpg'])">
+<img src="https://www.argenprop.com/static-content/18355281/f0bf450d-192f-46fd-886b-dd62ae8cb6f4_u_large.jpg"/>
+<p>Casa 2 dormitorios</p>
+</div>
+
+<!-- CASA 2 -->
+
+<div class="card" data-tipo="Venta" onclick="showProperty('casa','Casa','Venta','$48,000 USD','Rosario-Santa Fe','Pje. Ivanowsky 1000','5','2','63','Bueno','ABL, Agua corriente, Calefacción, Electricidad, Gas natural','Casa interna unica (NO PH) ubicada sobre el Pje Ivanowsky (San Martin al 3900), excelente zona. El inmueble cuenta con hall de ingreso/living o patio de invierno, intimo con piso mosaicos, dos dormitorios con piso parquet, cocina comedor con piso mosaicos, bajo mesada y alacena aerea y equipada con artefacto de cocina y calefon, baño totalmente instalado con bañera, patio con piso mosaicos con pileta de lavar, cuarto de guardado y acceso a la terraza. El inmueble cuenta con gas natural, agua caliente planos de mensura actualizados y documentacion lista para escriturar. APTA CREDITO. Se encuentra en una zona privilegiada de la ciudad (una de las mejores de zonasur), esta a solo 30 metros de calle San Martin donde hay uno de los centros comerciales mas grandes. Tambien podemos encontrar todos los servicios de infraestructura en optimas condiciones, como ser alumbrado publico, pavimento, cloacas, gas natural, mucho transporte publico, etc. Tambien en cercanias encontramos centros educativos, deportivos y de salud. Realmente un inmueble digno de ver y aprovechar.',['https://www.argenprop.com/static-content/21232381/c4704fe1-4512-4b26-9979-e32135505a2c_u_large.jpg','https://www.argenprop.com/static-content/21232381/92e1778c-94f5-451b-865c-ab6fc2cb58d5_u_large.jpg','https://www.argenprop.com/static-content/21232381/bb8500f7-eb6d-45d6-85bc-dabc0718e24c_u_large.jpg','https://www.argenprop.com/static-content/21232381/5bf11e53-f18b-4a59-b5a6-90c48347196c_u_large.jpg','https://www.argenprop.com/static-content/21232381/6b85d6e9-a03c-4511-864b-4940ca737255_u_large.jpg','https://www.argenprop.com/static-content/21232381/9c4178e3-7868-46d0-8368-878249c8d0f7_u_large.jpg','https://www.argenprop.com/static-content/21232381/49d27f54-cd2f-4f83-8075-70c9819a0d5f_u_large.jpg','https://www.argenprop.com/static-content/21232381/010a2249-62b0-4e6d-9e1e-ca0d2a511ab3_u_large.jpg','https://www.argenprop.com/static-content/21232381/857fc186-e5a9-4171-bcde-63396c40bc93_u_large.jpg','https://www.argenprop.com/static-content/21232381/f3eb2926-04f4-4ab2-a50b-9a27196e6fd7_u_large.jpg','https://www.argenprop.com/static-content/21232381/3b3e1670-b4a3-4abd-8f57-e1779db4283b_u_large.jpg'])">
+<img src="https://www.argenprop.com/static-content/21232381/31c41ddd-ca28-483a-9b6c-6be355ba376b_u_large.jpg"/>
+<p>Casa interna única NO PH</p>
+</div>
+
+<!-- CASA 3 -->
+<div class="card" data-tipo="Venta" onclick="showProperty('casa','Casa','Venta','$60.000 USD','Rosario-Santa Fe','Deán Funes 2800','6','3','94','Bueno','Agua corriente, Calefacción, Electricidad, Gas natural','Casa de planta baja ubicada en el barrio Carlos Casado. El inmueble se encuentra ubicado a menos de 100 metros de Bv. Ov. Lagos, tiene en su cercania colegios de nivel inicial, primarios y secundarios y el trayecto de varias lineas de colectivos por arterias principales como ser Av. Francia y Bv. Ov. Lagos. La vivienda cuenta doble ingreso (principal y pasillo), living, cocina comedor, tres dormitorios o bien dos dormitorios y un comidin apto para dormitorio, baño muy bien instalado, lavadero, cochera y amplio patio. El inmueble se encuentra ubicado a menos de 100 metros de Bv. Ov. Lagos, tiene en su cercania colegios de nivel inicial, primarios y secundarios y el trayecto de varias lineas de colectivos por arterias principales como ser Av. Francia y Bv. Ov. Lagos. Cuenta con agua caliente en toda la casa, gas natural instalado y habilitado, los pisos son de mosaicos y ceramicos dependiendo el ambiente. El patio tiene piso de cemento al igual que la cochera que es cerrada. La propiedad se encuentra en buen estado de conservacion y uso y la documentacion esta lista para escriturar de inmediato.',['https://www.argenprop.com/static-content/62504751/f0140d05-58b5-4aad-aa6c-5eda643dc6dc_u_large.jpg','https://www.argenprop.com/static-content/62504751/afdbfd20-b82d-4a4d-9b31-072d8528a79e_u_large.jpg','https://www.argenprop.com/static-content/62504751/a5182407-244b-46d0-90fc-3d67974ca9a5_u_large.jpg','https://www.argenprop.com/static-content/62504751/227f3e27-53cb-4322-8396-4218cc6b8a78_u_large.jpg','https://www.argenprop.com/static-content/62504751/85597961-db51-42a6-ade6-a3aef182830a_u_large.jpg','https://www.argenprop.com/static-content/62504751/dee3111a-713e-429c-b9ac-5db2eae50638_u_large.jpg','https://www.argenprop.com/static-content/62504751/39a622d0-eefb-443f-801a-2ed424d72796_u_large.jpg','https://www.argenprop.com/static-content/62504751/0490b08d-2d5b-4989-bf3b-c718a2f1a1d0_u_large.jpg','https://www.argenprop.com/static-content/62504751/df44d434-23dc-41ba-803e-85d7773c1662_u_large.jpg','https://www.argenprop.com/static-content/62504751/6304121d-115b-4028-b6a5-c4b9536a65b3_u_large.jpg','https://www.argenprop.com/static-content/62504751/596df7da-243c-478a-b81f-e6cee837ff8f_u_large.jpg','https://www.argenprop.com/static-content/62504751/b20acef7-8e4b-4b7b-b433-2fd18b739496_u_large.jpg'])">
+<img src="https://www.argenprop.com/static-content/62504751/1ae34be7-fba3-47ae-8de9-5b2af0b9ff21_u_large.jpg"/>
+<p>Casa de planta baja</p>
+</div>
+
+<!-- CASA 4 -->
+<div class="card" data-tipo="Venta" onclick="showProperty('casa','Casa','Venta','$140.000 USD','Rosario-Santa Fe','Rodríguez 600','10','2','161','Excelente','Agua corriente, Electricidad, Gas natural','Inmueble especial en PH ubicado en una de las mejores zonas de la ciudad de Rosario. Tiene la versatilidad de pasar de ser una vivienda familiar a un lugar muy confortable para uso comercial (consultorios, local con deposito e incluive vivienda con local). Cuenta con muchos ambientes bien diferenciados y divididos con la posibilidad real de utilizar uno de los ambiente como local comercial o con una minima inversion transformarlo en cochera para un vehiculo. Cuenta con tres ambiente contiguos (hall de recepcion y dos dormitorios), dos baños, cocina, local vidriado al frente (posible cochera) patio central muy amplio techado y en su frente arriba del local se encuentra una oficina amplia muy comoda y luminosa o tercer dormitorio. El inmueble cuenta con gas natural funcionando, alarma y agua caliente. La documentacion se encuentra optima para escriturar de inmediato y es APTA CREDITO, libre de gravamenes. Digna de ver.',['https://www.argenprop.com/static-content/98755181/1b379ce6-5ce3-4b65-a87c-3f83f27440f7_u_large.jpg','https://www.argenprop.com/static-content/98755181/c7026cd5-724d-4e84-9174-4f9d1ed70228_u_large.jpg','https://www.argenprop.com/static-content/98755181/6a977d92-2f53-46ab-bb79-ba9d671bf2bf_u_large.jpg','https://www.argenprop.com/static-content/98755181/d4109b54-4986-423a-8a6d-4d2f4a1c7081_u_large.jpg','https://www.argenprop.com/static-content/98755181/35e046cb-feb4-48ef-9598-8d0045db930f_u_large.jpg','https://www.argenprop.com/static-content/98755181/75b19976-7c1f-4697-bd4a-c226c3e441db_u_large.jpg','https://www.argenprop.com/static-content/98755181/49bf1b05-4ec8-489e-8fd4-2a8cab4c1efa_u_large.jpg','https://www.argenprop.com/static-content/98755181/c7538602-dd6c-4409-8b1d-af1510e6ea9d_u_large.jpg','https://www.argenprop.com/static-content/98755181/7a64850a-e3fa-45cb-a35c-8deaa9618333_u_large.jpg','https://www.argenprop.com/static-content/98755181/93eb8709-e2a5-49ca-93a2-87aeae2dd517_u_large.jpg'])">
+<img src="https://www.argenprop.com/static-content/98755181/9d441c6f-39d3-4a47-948a-5c226f2cff60_u_large.jpg"/>
+<p>Casa-Comercio</p>
+</div>
+
+<!-- CASA 5 -->
+<div class="card" data-tipo="Venta" onclick="showProperty('casa','Casa','Venta','$230.000 USD','Rosario-Santa Fe','Valparaíso 1265','8','2','441','Excelente','Agua corriente, Electricidad, Gas natural','Casa al frente desarrollada en dos plantas con galpon o deposito. En planta baja ingreso a Living comedor amplio con acondicionador de aire y piso ceramico, Cocina comedor con amoblamiento de cocina y puerta balcon de salida a un Patio de 3 x 3, baño completo y escalera de acceso a planta alta. Tambien cuenta con cochera cuberta y cerrada para 2 vehiculos. En planta alta se encuentran dos dormitorios al frente con acondicionadores de aire, baño completo y lavadero independiente. Todo lo descripto anteriormente es la vivienda propiamente dicha que suman 90 m2 aproximadamente. Detras de la misma y a continuacion de la cochera se desarrolla el galpon-deposito con piso de mosaicos y cemento, que cuenta con 177 m2 en planta baja y 150 m2 en planta alta (entrepiso). En la planta alta del galpon-deposito encontramos una oficina y dos baños tipo vestuarios totalmente independientes de la vivienda principal. El inmueble cuenta con gas natural y agua caliente, el galpon-deposito tiene linea trifasica. El entrepiso esta construidos con una capacidad portante de gran significado (como se puede apreciar en las fotos), todo con perfiles C de hierro de gran tamaño. Es un Inmueble con un valor constructivo incalculable, sobre todo el galpon-deposito por la calidad de materiales con la que fue construido. El bien se encuentra listo para escriturar y es APTO CREDITO.',['https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/64/33/1200x1200/2033446416.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/64/33/1200x1200/2033446427.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/64/33/1200x1200/2033446411.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/64/33/1200x1200/2033446412.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/64/33/1200x1200/2033446426.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/64/33/1200x1200/2033446403.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/64/33/1200x1200/2033446429.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/64/33/1200x1200/2033446424.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/64/33/1200x1200/2033446407.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/64/33/1200x1200/2033446431.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/64/33/1200x1200/2033446422.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/64/33/1200x1200/2033446419.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/64/33/1200x1200/2033446434.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/64/33/1200x1200/2033446425.jpg'])">
+<img src="https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/64/33/1200x1200/2033446414.jpg?isFirstImage=true"/>
+<p>Casa con galpón</p>
+</div>
+
+<!-- CASA 6 -->
+<div class="card" data-tipo="Venta" onclick="showProperty('casa','Casa','Venta','$95.000 USD','Funes-Santa Fe','José Hernández, Proa 200, Zona 7','4','1','70','Excelente','Electricidad','Casa al frente con pileta por Jose Hernandez a 30 metros de Ruta 9. Acceso de vehiculos descubierto, al ingresar Living Comedor con piso ceramicos, ventana al frente y puerta balcon hacia el patio, Cocina comedor con piso ceramicos, bajo mesada y ventana, Baño y un Dormitorio con placard. Desde el Patio (parque) se accede a cuarto de guardado (tipo baulera) y baño para uso en tiempos de pileta, Quincho abierto con parrillero, pileta de material de 7 x 3 y amplio parque con cesped. El inmueble se encuentra listo para escriturar.',['https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/40/87/1200x1200/2033389915.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/40/87/1200x1200/2033389910.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/40/87/1200x1200/2033389908.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/40/87/1200x1200/2033389918.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/40/87/1200x1200/2033389902.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/40/87/1200x1200/2033389917.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/40/87/1200x1200/2033389904.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/40/87/1200x1200/2033389905.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/40/87/1200x1200/2033389922.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/40/87/1200x1200/2033389920.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/40/87/1200x1200/2033389923.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/40/87/1200x1200/2033389921.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/40/87/1200x1200/2033389913.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/40/87/1200x1200/2033389927.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/40/87/1200x1200/2033389912.jpg'])">
+<img src="https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/40/87/1200x1200/2033389925.jpg?isFirstImage=true"/>
+<p>Casa en Funes con pileta</p>
+</div>
+
+<!-- CASA 7 -->
+<div class="card" data-tipo="Venta" onclick="showProperty('casa','Casa','Venta','$75.000 USD','Rosario-Santa Fe','Constitución 1585','6','2','110','Excelente','Agua corriente, Electricidad, Gas natural','Excelente casa interna unica (NO PH) a estrenar en barrio Echesortu en Constitucion al 1500. Pasillo completamente techado (material). Al ingresar PATIO con piso mosicos, escalera de acceso a pequeña terraza y parrillero. En planta baja cuenta con COCINA COMEDOR DIARIO con mueble de cocina bajo mesada y calefon, LIVING COMEDOR con piso mosaicos, INTIMO, BAÑO completo muy bien instalado, ESCRITORIO con piso mosaicos con acceso a planta alta por escalera de madera. Planta alta con 2 DORMITORIOS, INTIMO y BAÑO completo. El inmueble cuenta con gas natural recien habilitado con las nuevas exigencias de Litoral gas, agua caliente en todo el inmueble, muy buena distribucion y luminosidad. Se encuentra lista para escriturar (Apta credito). RECOMENDABLE.',['https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/37/11/1200x1200/2033380665.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/37/11/1200x1200/2033380657.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/37/11/1200x1200/2033380652.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/37/11/1200x1200/2033380663.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/37/11/1200x1200/2033380651.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/37/11/1200x1200/2033380653.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/37/11/1200x1200/2033380662.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/37/11/1200x1200/2033380660.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/37/11/1200x1200/2033380645.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/37/11/1200x1200/2033380664.jpg','https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/37/11/1200x1200/2033380654.jpg'])">
+<img src="https://imgar.zonapropcdn.com/avisos/resize/1/00/58/38/37/11/1200x1200/2033380661.jpg"/>
+<p>Casa interna única NO PH</p>
+</div>
+
+<div class="card" data-tipo="Venta" onclick="showProperty('casa','Casa','Venta','$75.000 USD','Rosario-Santa Fe','Alvear 3800','4','2','80','Excelente','Agua corriente, Electricidad, Gas natural','Excelente casa interna unica (PH) a estrenar en Alvear al 3800. Cuenta con 2 dormitorios, cocina con living comedor semi integrado, baño completo, patio con cesped y quincho abierto con parrillero y bacha. Todos los pisos porcellanatos, griferia FV y aberturas de aluminio y cedro en todos los ambientes. Construido con excelente calidad de materiales, gas natural recien hecho y habilitado con las nuevas exigencias de Litoral gas, agua caliente en todo el inmueble, muy buena distribucion y luminosidad. El inmueble posee una calidad constructiva de primer nivel y se encuentra lista para escriturar (Apta credito). Realmente RECOMENDABLE.',['https://www.argenprop.com/static-content/14343091/fb0e2fea-d245-4b52-8414-5510e8e7d6c3_u_large.jpg','https://www.argenprop.com/static-content/14343091/6a05aa1e-7a8d-4e2d-a205-af723e4fca11_u_large.jpg','https://www.argenprop.com/static-content/14343091/5f954017-8d03-4eb4-a0ae-800315ed0cbb_u_large.jpg','https://www.argenprop.com/static-content/14343091/67be8d54-b5a0-4578-9c77-650faa3f9887_u_large.jpg','https://www.argenprop.com/static-content/14343091/72716d79-3c64-433c-a732-9898899223b2_u_large.jpg','https://www.argenprop.com/static-content/14343091/291bd514-e4e2-4b65-afa4-39a6842fa554_u_large.jpg','https://www.argenprop.com/static-content/14343091/c70c8b91-b56d-421f-8efc-5d79713d221d_u_large.jpg','https://www.argenprop.com/static-content/14343091/1ff5cb6d-2cf3-42a0-84c0-c9539fef5e42_u_large.jpg','https://www.argenprop.com/static-content/14343091/581a5874-0195-4b69-8faa-0cb3626ecefe_u_large.jpg','https://www.argenprop.com/static-content/14343091/00e88a6b-ae87-4f6d-8457-5135201b2274_u_large.jpg','https://www.argenprop.com/static-content/14343091/ab99d386-8ffe-4351-b7ac-96088a30b6bd_u_large.jpg','https://www.argenprop.com/static-content/14343091/862a8685-079b-4809-a43f-645aebe833b8_u_large.jpg','https://www.argenprop.com/static-content/14343091/d7191c3a-7e0b-46ea-95f4-f4ea42cc925d_u_large.jpg'])">
+<img src="https://www.argenprop.com/static-content/14343091/fb0e2fea-d245-4b52-8414-5510e8e7d6c3_u_large.jpg"/>
+<p>Casa interna no PH</p>
+</div>
+</div>
+</div>
+
+
+<div id="departamentos" class="section">
+<h2>Departamentos</h2>
+<div class="cards">
+
+<!-- DEPARTAMENTO 2 -->
+<div class="card" data-tipo="Venta" onclick="showProperty('departamento','Departamento','Venta','$75.000 USD','Rosario-Santa Fe','Alvear 3800','4','2','80','Excelente','Agua corriente, Electricidad, Gas natural','Excelente casa interna unica (PH) a estrenar en Alvear al 3800. Cuenta con 2 dormitorios, cocina con living comedor semi integrado, baño completo, patio con cesped y quincho abierto con parrillero y bacha. Todos los pisos porcellanatos, griferia FV y aberturas de aluminio y cedro en todos los ambientes. Construido con excelente calidad de materiales, gas natural recien hecho y habilitado con las nuevas exigencias de Litoral gas, agua caliente en todo el inmueble, muy buena distribucion y luminosidad. El inmueble posee una calidad constructiva de primer nivel y se encuentra lista para escriturar (Apta credito). Realmente RECOMENDABLE.',['https://www.argenprop.com/static-content/14343091/fb0e2fea-d245-4b52-8414-5510e8e7d6c3_u_large.jpg','https://www.argenprop.com/static-content/14343091/6a05aa1e-7a8d-4e2d-a205-af723e4fca11_u_large.jpg','https://www.argenprop.com/static-content/14343091/5f954017-8d03-4eb4-a0ae-800315ed0cbb_u_large.jpg','https://www.argenprop.com/static-content/14343091/67be8d54-b5a0-4578-9c77-650faa3f9887_u_large.jpg','https://www.argenprop.com/static-content/14343091/72716d79-3c64-433c-a732-9898899223b2_u_large.jpg','https://www.argenprop.com/static-content/14343091/291bd514-e4e2-4b65-afa4-39a6842fa554_u_large.jpg','https://www.argenprop.com/static-content/14343091/c70c8b91-b56d-421f-8efc-5d79713d221d_u_large.jpg','https://www.argenprop.com/static-content/14343091/1ff5cb6d-2cf3-42a0-84c0-c9539fef5e42_u_large.jpg','https://www.argenprop.com/static-content/14343091/581a5874-0195-4b69-8faa-0cb3626ecefe_u_large.jpg','https://www.argenprop.com/static-content/14343091/00e88a6b-ae87-4f6d-8457-5135201b2274_u_large.jpg','https://www.argenprop.com/static-content/14343091/ab99d386-8ffe-4351-b7ac-96088a30b6bd_u_large.jpg','https://www.argenprop.com/static-content/14343091/862a8685-079b-4809-a43f-645aebe833b8_u_large.jpg','https://www.argenprop.com/static-content/14343091/d7191c3a-7e0b-46ea-95f4-f4ea42cc925d_u_large.jpg'])">
+<img src="https://www.argenprop.com/static-content/14343091/fb0e2fea-d245-4b52-8414-5510e8e7d6c3_u_large.jpg"/>
+<p>Departamento tipo casa</p>
+</div>
+</div>
+</div>
+
+
+<div id="terrenos" class="section">
+<h2>Terrenos</h2>
+<div class="cards">
+<div class="card" data-tipo="Venta" onclick="showProperty('terreno','Terreno','Venta','$65.000 USD','Rosario-Santa Fe','Avenida José Batlle y Ordóñez 3300','1','1','696','Excelente estado','Agua corriente, Electricidad, Gas natural','RETASADO. Terreno totalmente cercado de 11,59 m de frente por 62,59 m de fondo, en superficie plana, la zona cuenta con todos los servicios de infraestructura como ser luz electrica, agua corriente, gas natural y cloacas. Esta listo para escriturar con toda su documentacion al dia.',['https://www.argenprop.com/static-content/58304751/d3d8bdf2-14a2-4df0-9c88-082025259df3_u_large.jpg','https://www.argenprop.com/static-content/58304751/f37d8814-893b-4cc1-9ff3-607d4a2cf857_u_large.jpg','https://www.argenprop.com/static-content/58304751/b058a73b-ab64-4eec-90a5-235dd8e3bd0e_u_large.jpg','https://www.argenprop.com/static-content/58304751/d7077f44-afc5-401f-b40b-e6d8ed39a2c4_u_large.jpg'])">
+<img src="https://www.argenprop.com/static-content/58304751/d3d8bdf2-14a2-4df0-9c88-082025259df3_u_large.jpg"/>
+<p>Terreno 696 m2</p>
+</div>
+</div>
+</div>
+
+<div id="tasaciones" class="section">
+    <h2>Solicitar Tasación</h2>
+    
+    <form action="https://formsubmit.co/panuncioluis@gmail.com" method="POST" class="tasacion-form">
+        
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_subject" value="Nueva solicitud de tasación">
+
+        <input type="text" name="nombre" placeholder="Nombre y Apellido" required>
+        
+        <input type="tel" name="telefono" placeholder="Número de Teléfono" required>
+        
+        <input type="email" name="email" placeholder="Correo electrónico" required>
+        
+        <textarea name="descripcion" placeholder="Descripción del inmueble..." required></textarea>
+        
+        <button type="submit" class="btn">Enviar Solicitud</button>
+    </form>
+</div>
+
+<div id="propertyDetail" class="section">
+<div class="property-detail" id="detailContent"></div>
+<button class="btn" onclick="showSection(lastSection)">Volver</button>
+</div>
+
+</main>
+
+<footer>
+© 2026 Luis Panuncio Inmobiliaria - Todos los derechos reservados
+<div class="footer-contact">
+Correo electrónico: panuncioluis@gmail.com
+<div class="footer-contact">
+Whatsapp: +54 9 341 595-9356
+</div>
+</div>
+</footer>
+
+<script>
+
+let currentType = null;
+let currentImages = [];
+let currentIndex = 0;
+
+let lastSection = "inicio";
+
+function showSection(id){
+
+    if(id !== "propertyDetail"){
+        lastSection = id;
+    }
+
+    document.querySelectorAll('.section').forEach(sec=>{
+        sec.classList.remove('active');
+    });
+
+    const target = document.getElementById(id);
+    if(target){
+        target.classList.add('active');
+    }
+
+    document.querySelectorAll('.dropdown').forEach(d=>{
+        d.classList.remove('active');
+    });
+}
+
+function setTypeAndShow(tipo, seccion){
+    currentType = tipo;
+
+    showSection(seccion);
+
+    const cards = document.querySelectorAll(`#${seccion} .card`);
+
+    cards.forEach(card => {
+        if(card.dataset.tipo === tipo){
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+    });
+
+    // cerrar dropdowns
+document.querySelectorAll('.dropdown').forEach(d=>{
+    d.classList.remove('active');
+});
+}
+
+function showProperty(tipo, titulo, estado, precio, ubicacion, direccion, ambientes, dormitorios, metros, condicion, servicios, descripcion, imagenes){
+
+    currentImages = imagenes;
+    currentIndex = 0;
+
+    const detail=document.getElementById('detailContent');
+
+let caracteristicas = '';
+
+if(tipo === 'terreno'){
+    caracteristicas = `
+        <p><strong>Operación:</strong> ${estado}</p>
+        <p><strong>Precio:</strong> ${precio}</p>
+        <p><strong>Ubicación:</strong> ${ubicacion}</p>
+        <p><strong>Dirección:</strong> ${direccion}</p>
+        <p><strong>Superficie:</strong> ${metros} m²</p>
+	<p><strong>Servicios:</strong> ${servicios}</p>
+    `;
+}else{
+    caracteristicas = `
+        <p><strong>Operación:</strong> ${estado}</p>
+        <p><strong>Precio:</strong> ${precio}</p>
+        <p><strong>Ubicación:</strong> ${ubicacion}</p>
+        <p><strong>Dirección:</strong> ${direccion}</p>
+        <p><strong>Ambientes:</strong> ${ambientes}</p>
+        <p><strong>Dormitorios:</strong> ${dormitorios}</p>
+        <p><strong>Superficie:</strong> ${metros} m²</p>
+        <p><strong>Estado:</strong> ${condicion}</p>
+	<p><strong>Servicios:</strong> ${servicios}</p>
+    `;
+}
+
+detail.innerHTML = `
+    <div style="position:relative">
+        <img id="propertyImage" 
+            src="${currentImages[0]}" 
+            onclick="zoomImage()"
+            style="width:100%;max-height:500px;object-fit:contain;border-radius:15px;cursor:zoom-in;">
+
+        <button onclick="prevImage()" 
+            style="position:absolute;left:10px;top:50%;transform:translateY(-50%);
+            background:white;border:none;border-radius:50%;
+            width:40px;height:40px;cursor:pointer;">◀</button>
+
+        <button onclick="nextImage()" 
+            style="position:absolute;right:10px;top:50%;transform:translateY(-50%);
+            background:white;border:none;border-radius:50%;
+            width:40px;height:40px;cursor:pointer;">▶</button>
+    </div>
+
+    <h2 style="margin-top:15px;">${titulo}</h2>
+
+    ${caracteristicas}
+
+    <hr style="margin:20px 0;">
+
+    <h3>Descripción</h3>
+    <div style="
+        max-height:200px;
+        overflow-y:auto;
+        margin-top:10px;
+        padding-right:10px;
+        line-height:1.6;
+    ">
+        ${descripcion}
+    </div>
+`;
+    showSection('propertyDetail');
+}
+
+function nextImage(){
+    currentIndex++;
+    if(currentIndex >= currentImages.length){
+        currentIndex = 0;
+    }
+    document.getElementById('propertyImage').src = currentImages[currentIndex];
+}
+
+function prevImage(){
+    currentIndex--;
+    if(currentIndex < 0){
+        currentIndex = currentImages.length - 1;
+    }
+    document.getElementById('propertyImage').src = currentImages[currentIndex];
+}
+
+
+function zoomImage(){
+    const imgSrc = document.getElementById('propertyImage').src;
+
+    const overlay = document.createElement('div');
+    overlay.classList.add('zoom-overlay');
+
+    const img = document.createElement('img');
+    img.src = imgSrc;
+
+    overlay.appendChild(img);
+
+    overlay.onclick = function(){
+        overlay.remove();
+    };
+
+    document.body.appendChild(overlay);
+}
+function toggleMenu(){
+    const menu = document.getElementById("nav-menu");
+    menu.classList.toggle("active");
+}
+function toggleDropdown(event, id) {
+    event.preventDefault();
+
+    const dropdown = document.getElementById(id);
+    const isOpen = dropdown.classList.contains("show");
+
+
+    document.querySelectorAll(".dropdown").forEach(d=>{
+        d.classList.remove("show");
+    });
+
+    if(!isOpen){
+        dropdown.classList.add("show");
+    }
+}
+document.querySelectorAll('#nav-menu a').forEach(link => {
+
+    link.addEventListener('click', function(e){
+
+        const hasDropdown = this.getAttribute("onclick")?.includes("toggleDropdown");
+
+        // Si es un botón que SOLO abre dropdown, no cerramos menú
+        if(hasDropdown) return;
+
+        if(window.innerWidth <= 768){
+
+            document.getElementById("nav-menu").classList.remove("active");
+
+            // cerrar dropdowns
+            document.querySelectorAll(".dropdown").forEach(d=>{
+                d.classList.remove("show");
+            });
+
+        }
+
+    });
+
+});
+document.addEventListener("click", function(e){
+    const menu = document.getElementById("nav-menu");
+    const toggle = document.querySelector(".menu-toggle");
+
+    if(!menu.contains(e.target) && !toggle.contains(e.target)){
+        menu.classList.remove("active");
+    }
+});
+document.querySelectorAll('.dropdown a').forEach(link => {
+
+    link.addEventListener('click', function(){
+
+        // cerrar todos los dropdowns
+        document.querySelectorAll('.dropdown').forEach(d=>{
+            d.classList.remove('show');
+        });
+
+    });
+
+});
+</script>
+
+<a href="https://wa.me/5493415959356" 
+   class="whatsapp-float" 
+   target="_blank">
+   <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" 
+        alt="WhatsApp">
+</a>
+<a href="https://www.instagram.com/luispanuncioinmobiliaria" 
+   class="instagram" 
+   target="_blank">
+
+   <svg xmlns="http://www.w3.org/2000/svg" 
+        width="24" 
+        height="24" 
+        viewBox="0 0 24 24" 
+        fill="white">
+      <path d="M7.75 2C4.678 2 2 4.678 2 7.75v8.5C2 19.322 4.678 22 7.75 22h8.5C19.322 22 22 19.322 22 16.25v-8.5C22 4.678 19.322 2 16.25 2h-8.5zm0 2h8.5C18.216 4 20 5.784 20 7.75v8.5C20 18.216 18.216 20 16.25 20h-8.5C5.784 20 4 18.216 4 16.25v-8.5C4 5.784 5.784 4 7.75 4zm4.25 2.5A5.5 5.5 0 1 0 17.5 12 5.506 5.506 0 0 0 12 6.5zm0 2A3.5 3.5 0 1 1 8.5 12 3.504 3.504 0 0 1 12 8.5zm4.75-.88a1.12 1.12 0 1 0 1.12 1.12 1.12 1.12 0 0 0-1.12-1.12z"/>
+   </svg>
+
+</a>
+
+</body>
+</html>
